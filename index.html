@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Cairo:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink-bg: #f8c8d3; --main-pink: #d81b60; }
+        body { background-color: var(--pink-bg); margin: 0; padding: 0; font-family: 'Cairo', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        
+        /* شاشة الدخول */
+        #login { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; }
+        .password-content { background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); text-align: center; max-width: 400px; width: 85%; animation: bounceIn 1s forwards; }
+        .password-content h3 { font-family: 'Great Vibes', cursive; color: var(--main-pink); font-size: 1.6rem; margin-bottom: 25px; }
+        input[type="password"] { width: 80%; padding: 12px; margin-bottom: 20px; border: 1px solid #eee; border-radius: 10px; text-align: center; outline: none; color: #d81b60; font-size: 1.2rem; }
+        .enter-btn { background-color: var(--main-pink); color: white; border: none; padding: 12px 45px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 1.1rem; }
+
+        /* شاشة الترحيب */
+        #welcome-screen { display: none; height: 100vh; justify-content: center; align-items: center; text-align: center; }
+        .welcome-msg { font-family: 'Great Vibes', cursive; color: var(--main-pink); font-size: 2.8rem; }
+
+        /* المحتوى الرئيسي */
+        #main-content { display: none; width: 100%; max-width: 500px; padding: 20px; animation: fadeIn 1.5s; }
+        .box { background: white; border-radius: 25px; padding: 25px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .title-text { font-family: 'Great Vibes', cursive; color: var(--main-pink); font-size: 2.2rem; margin-bottom: 15px; display: block; }
+        
+        /* خط الرسالة المتموج والمقروء */
+        .message-text { font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: #444; line-height: 1.7; text-align: center; }
+
+        /* روابط الأغاني */
+        .item-link { display: block; background: #fff5f7; padding: 15px; border-radius: 15px; margin-bottom: 10px; border-left: 5px solid var(--main-pink); color: #d81b60; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .item-link:hover { background: #fce4ec; transform: translateX(5px); }
+
+        /* إضافة الصور من الداخل */
+        .upload-section { text-align: center; margin-bottom: 20px; }
+        .upload-btn { background: #f48fb1; color: white; padding: 10px 20px; border-radius: 10px; cursor: pointer; display: inline-block; font-size: 0.9rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
+        .gallery-grid img { width: 100%; height: 110px; object-fit: cover; border-radius: 15px; }
+
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <h1 style="font-family: 'Great Vibes', cursive; color: white; font-size: 3.5rem; margin-bottom: 20px;">Welcome</h1>
+        <div class="password-content">
+            <h3>Enter our special date to open my heart</h3>
+            <input type="password" id="passCode" placeholder="28/6/2009">
+            <br>
+            <button class="enter-btn" onclick="checkPass()">Enter</button>
+        </div>
+    </div>
+
+    <div id="welcome-screen">
+        <h1 class="welcome-msg">Welcome my love, enjoy your stay</h1>
+    </div>
+
+    <div id="main-content">
+        <div class="box">
+            <span class="title-text">My Dearest Naboushti..</span>
+            <p class="message-text">
+                This website was created just for you, to hold our stations and our memories together. Everything here has a special story and a memory etched in our hearts—moments that brought us together throughout those years, through all their sweetness. My years with you were never bitter; every moment, every hour, every minute, every word, every laugh, every hug, and every kiss... every action and every letter was pure joy with you, my beautiful.
+            </p>
+        </div>
+
+        <div class="box">
+            <span class="title-text" style="font-size: 1.8rem;">Our Songs</span>
+            <a href="https://www.youtube.com/results?search_query=كلام+عينيه+شيرين" target="_blank" class="item-link">🎵 كلام عينيه - شيرين</a>
+            <a href="https://www.youtube.com/results?search_query=heartbeat+song" target="_blank" class="item-link">🎵 Heartbeat - Special Version</a>
+        </div>
+
+        <div class="box">
+            <span class="title-text" style="font-size: 1.8rem;">Our Memory Gallery</span>
+            <div class="upload-section">
+                <label for="imageInput" class="upload-btn">Add our photos here ❤️</label>
+                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;" onchange="handleImages(event)">
+            </div>
+            <div class="gallery-grid" id="gallery">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        function checkPass() {
+            if(document.getElementById('passCode').value === "28/6/2009") {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('welcome-screen').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('welcome-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                }, 2500);
+            } else { alert("Correct the date, my love!"); }
+        }
+
+        // كود إضافة الصور من الجهاز
+        function handleImages(event) {
+            const files = event.target.files;
+            const container = document.getElementById('gallery');
+            for (let i = 0; i < files.length; i++) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    container.appendChild(img);
+                }
+                reader.readAsDataURL(files[i]);
+            }
+        }
+    </script>
+</body>
+</html>
